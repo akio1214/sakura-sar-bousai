@@ -1,0 +1,21 @@
+name: 噴火の記録を更新
+on:
+  schedule:
+    - cron: '17 23,8 * * *'   # 日本時間 8:17 と 17:17
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/update_eruptions.py
+      - name: 変わったときだけ記録する
+        run: |
+          git diff --quiet -- data/eruptions.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '噴火の記録を更新' -- data/eruptions.json
+          git push

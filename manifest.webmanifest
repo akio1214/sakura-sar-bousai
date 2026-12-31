@@ -1,0 +1,17 @@
+{
+  "name": "桜島防災ダッシュボード",
+  "short_name": "桜島防災",
+  "description": "桜島の噴火・火山灰・地面の動きを見るサイト（Sakura-SAR 桜島防災・試作）",
+  "lang": "ja",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2b2b30",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
