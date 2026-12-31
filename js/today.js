@@ -99,8 +99,8 @@ function drawAsh() {
     overlay = L.imageOverlay(Ash.paint(rows, WIDE, 640).toDataURL(), WIDE, { pane: 'ash', className: 'smooth' }).addTo(map);
     const lv = rows.length ? Ash.levelOf(Ash.amount(Ash.weights(rows), A[1], A[2])) : null;
     $('ashRes').innerHTML = `${esc(A[0])}の灰は <b>${lv ? lv.label : 'ほとんどなし'}</b><small>${md(minus(erup.asOf, ASH_DAYS - 1))}〜${md(erup.asOf)}の30日間・噴火${rows.length}回からの推定</small>`;
-    legend([...Ash.LEVELS.map(l => [rgba(l.col), l.label]), ['rgba(120,120,124,.7)', '火口付近（対象外）']]);
-    $('ashNote').textContent = '過去の噴火からの推定（試作）です。予報ではありません。';
+    legend([...Ash.LEVELS.map(l => [rgba(l.col), l.label]), ['rgba(120,120,124,.7)', '火口付近は対象外']]);
+    $('ashNote').textContent = '過去の噴火からの推定（試作）。予報ではありません。';
   } else if (ashNext) {
     const list = ashNext.ashinfos, a = list[slot = Math.max(0, Math.min(slot, list.length - 1))];
     polys = L.layerGroup(a.items.flatMap(it => it.polygons.map(p => L.polygon(parsePoly(p), { pane: 'ash', color: fc(it.code)[1], weight: 1.5, fillOpacity: fc(it.code)[2] })))).addTo(map);

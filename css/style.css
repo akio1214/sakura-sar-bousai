@@ -186,6 +186,7 @@ input[type=range]::-moz-range-thumb{width:2.8rem;height:2.8rem;border-radius:50%
 .toast{position:fixed;left:50%;bottom:calc(12rem + var(--sb));transform:translateX(-50%);background:#1d1d21;color:#fff;border-radius:3rem;padding:1rem 2.2rem;font-weight:700;z-index:2000;font-size:1.8rem;white-space:nowrap}
 .lab{background:#fff;color:#1d1d21;border:1px solid #bbb;border-radius:3rem;padding:.1rem 1rem;font-size:1.4rem;white-space:nowrap;transform:translateY(-1.6rem)}
 
+@media (max-width:899px){.t-left>*{flex:none}html:not(.large) .legend{font-size:1.3rem;white-space:nowrap}html:not(.large) .stage{flex-basis:13rem}html:not(.large) .pu-ctl .ctl{margin-top:.5rem}html:not(.large) .mt svg{max-height:14rem}#v-pulse{gap:.6rem}#v-pulse .card{padding-top:.8rem;padding-bottom:.8rem}html:not(.large) .ash{gap:.65rem}}
 /* 文字「大」「特大」：縦に動かせる */
 .large .stage{height:22rem;flex:none}.large .view .src{white-space:normal!important}.large .ash,.large .g-map{flex:none!important}
 .large #v-ground{grid-template-rows:none;grid-auto-rows:max-content;align-content:start}.large .g-map{min-height:0}.large .g-map .stage{height:26rem;flex:none}.xl .ruler h2{flex-wrap:wrap}.xl .cw{gap:.8rem}.xl .ds{gap:.6rem .3rem}.xl .ds button{width:2.4rem;height:2.4rem}
