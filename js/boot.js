@@ -40,14 +40,18 @@
     fit();
   }
   // 画面の大きさに合わせて、全体の大きさ（1rem）を決める。スマホは幅、PCは幅と高さで決める
-  function fit() {
+  // k は、文字の幅の違いなどで少しはみ出したときの縮め具合（app.js の tidy が決める）
+  var k = 1;
+  function fit(e) {
+    if (e !== 'keep') k = 1;
     var w = window.innerWidth, h = window.innerHeight, pc = w >= 900, f;
     if (pc) f = Math.max(0.78, Math.min(1.5, Math.min(w / 1328, h / 800)));
     else f = Math.max(0.78, Math.min(1.35, Math.min(w / 448, h / 880)));
-    document.documentElement.style.fontSize = (10 * f * (SCALE[S.size] || 1)).toFixed(3) + 'px';
+    document.documentElement.style.fontSize = (10 * f * k * (SCALE[S.size] || 1)).toFixed(3) + 'px';
     document.documentElement.style.setProperty('--base', (10 * f).toFixed(3) + 'px');
   }
   window.addEventListener('resize', fit);
+  window.shrink = function () { if (k <= 0.9) return false; k -= 0.015; fit('keep'); return true; };
   window.Settings = {
     get: function () { return Object.assign({}, S); }, defaults: D, contrast: contrast,
     set: function (o) { Object.assign(S, o); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 保存できなくても画面には反映 */ } apply(); window.dispatchEvent(new CustomEvent('settings', { detail: S })); }

@@ -13,6 +13,17 @@ $('tabs').innerHTML = TABS.map(([k, n]) => `<button role="tab" id="t-${k}" aria-
 $('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) go(b.dataset.k); };
 $('tabs').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const i = TABS.findIndex(t => t[0] === document.activeElement.dataset.k); const n = TABS[(i + d + 4) % 4][0]; go(n); $('t-' + n).focus(); };
 
+// 文字「小」「標準」のとき、少しだけ縦にはみ出すなら、全体をわずかに縮めて1画面に収める（最大1割）
+function tidy() {
+  if (document.documentElement.classList.contains('large')) return;
+  const v = document.querySelector('.view:not([hidden])'); if (!v) return;
+  if (v.scrollHeight - v.clientHeight > v.clientHeight * 0.13) return;   // もともと収まらない画面では縮めない
+  while (v.scrollHeight > v.clientHeight + 1 && window.shrink());
+}
+let tm; const later = () => { clearTimeout(tm); tm = setTimeout(tidy, 60); };
+addEventListener('resize', later); addEventListener('settings', later); document.fonts?.ready.then(later);
+new MutationObserver(later).observe(document.querySelector('main'), { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
+
 function route() {
   const [k0, id] = location.hash.slice(1).split('/'), k = TABS.some(t => t[0] === k0) ? k0 : 'today';
   TABS.forEach(([t]) => { const on = t === k; $('v-' + t).hidden = !on; $('t-' + t).setAttribute('aria-selected', String(on)); $('t-' + t).tabIndex = on ? 0 : -1; });

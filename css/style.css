@@ -187,6 +187,7 @@ input[type=range]::-moz-range-thumb{width:2.8rem;height:2.8rem;border-radius:50%
 .lab{background:#fff;color:#1d1d21;border:1px solid #bbb;border-radius:3rem;padding:.1rem 1rem;font-size:1.4rem;white-space:nowrap;transform:translateY(-1.6rem)}
 
 @media (max-width:899px){.t-left>*{flex:none}html:not(.large) .legend{font-size:1.3rem;white-space:nowrap}html:not(.large) .stage{flex-basis:13rem}html:not(.large) .pu-ctl .ctl{margin-top:.5rem}html:not(.large) .mt svg{max-height:14rem}#v-pulse{gap:.6rem}#v-pulse .card{padding-top:.8rem;padding-bottom:.8rem}html:not(.large) .ash{gap:.65rem}}
+main a,.sheet a{color:var(--acc-d)}
 /* 文字「大」「特大」：縦に動かせる */
 .large .stage{height:22rem;flex:none}.large .view .src{white-space:normal!important}.large .ash,.large .g-map{flex:none!important}
 .large #v-ground{grid-template-rows:none;grid-auto-rows:max-content;align-content:start}.large .g-map{min-height:0}.large .g-map .stage{height:26rem;flex:none}.xl .ruler h2{flex-wrap:wrap}.xl .cw{gap:.8rem}.xl .ds{gap:.6rem .3rem}.xl .ds button{width:2.4rem;height:2.4rem}
@@ -203,15 +204,15 @@ input[type=range]::-moz-range-thumb{width:2.8rem;height:2.8rem;border-radius:50%
   .tabs button{flex-direction:row;justify-content:center;gap:calc(var(--base)*1.2);font-size:calc(var(--base)*2.3);border-radius:calc(var(--base)*1.2) calc(var(--base)*1.2) 0 0;padding:calc(var(--base)*1)}
   .view{padding:1.8rem 2rem;gap:1.6rem}
   .card{padding:1.4rem 1.8rem}
-  #v-today{display:grid;grid-template-columns:44rem 1fr;grid-template-rows:minmax(0,1fr)}
+  #v-today{display:grid;grid-template-columns:minmax(34rem,44rem) minmax(0,2.4fr);grid-template-rows:minmax(0,1fr)}
   .t-left{display:flex;flex-direction:column;gap:1.2rem;min-height:0}
   .day b{font-size:2.2rem}#v-today>.t-left>.src{margin:0 .4rem;font-size:1.4rem}
   .erp{flex:1;flex-direction:column;align-items:flex-start;justify-content:space-evenly}
   .erp-t{display:contents}.erp h2{order:1;font-size:2.3rem}.erp-range{order:2;font-size:1.6rem}.big{order:3;font-size:12rem}.big small{font-size:4rem}
   .cmp{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;order:4;width:100%;font-size:1.9rem}.cmp i{height:2.1rem;border-radius:.6rem;min-width:.4rem}
   .pill{order:5;font-size:2.2rem;padding:.6rem 2rem;margin:0}.level{order:6;font-size:1.8rem;margin:0}
-  .ash{min-height:0;gap:1rem;flex:auto!important}.stage{flex:1 1 0}.ash-top{display:flex;justify-content:space-between;gap:1.4rem}.ash-top .sg{width:48rem}.sg.acc button{font-size:1.8rem}
-  .area{flex:1;max-width:38rem}.legend{font-size:1.7rem}
+  .ash{min-height:0;gap:1rem;flex:auto!important}.stage{flex:1 1 0}.ash-top{display:flex;justify-content:space-between;gap:1.4rem}.ash-top .sg{flex:1 1 36rem;max-width:48rem;min-width:0}html:not(.large) .sg.acc button{font-size:1.7rem;white-space:nowrap}
+  .area{flex:1 1 39rem;max-width:41rem;min-width:0}.area select{min-width:0;text-overflow:ellipsis}.ash{min-width:0}.legend{font-size:1.7rem}
   #v-learn:has(.steps3){display:grid;grid-template-columns:60rem 1fr;grid-template-rows:auto minmax(0,1fr);gap:1.2rem 1.8rem}
   #v-learn:has(.steps3) .h1a{grid-area:1/1}#v-learn:has(.steps3) .h1b{grid-area:1/2}
   .steps3{grid-area:2/1;gap:1.4rem}.step{flex:1;padding:2rem 2.4rem;gap:1.8rem}.step>span{width:5.8rem;height:5.8rem;font-size:3rem}.step b{font-size:2.6rem}.step small{font-size:2rem}.step .ic{font-size:9rem}

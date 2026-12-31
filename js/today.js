@@ -107,7 +107,7 @@ function drawAsh() {
     const rt = jst(new Date(ashNext.reportDatetime));
     $('ashRes').innerHTML = `<span style="font-size:.85em">${esc((ashNext.volcanoHeadline || '').trim().replace(/^現在、桜島は噴火警戒レベル.*?です。/, ''))}</span>`;
     legend([...new Set(a.items.map(i => i.code))].map(c => [fc(c)[1], fc(c)[0]]));
-    $('ashNote').innerHTML = `出典：<a href="https://www.jma.go.jp/bosai/map.html#contents=ashfall" target="_blank" rel="noopener">気象庁 降灰予報（定時）</a>${rt.m}/${rt.d} ${rt.h}時発表。もし噴火したら、の予想。`;
+    $('ashNote').innerHTML = `出典：<a href="https://www.jma.go.jp/bosai/map.html#contents=ashfall" target="_blank" rel="noopener">気象庁 降灰予報</a>（${rt.m}/${rt.d} ${rt.h}時）噴火した場合の予想`;
     const s = document.createElement('div'); s.className = 'slot';
     s.innerHTML = `<button aria-label="前の時間" ${slot ? '' : 'disabled'}>◀</button><span>${slotLabel(a)}</span><button aria-label="次の時間" ${slot < list.length - 1 ? '' : 'disabled'}>▶</button>`;
     const [b1, b2] = s.querySelectorAll('button'); b1.onclick = () => { slot--; drawAsh(); }; b2.onclick = () => { slot++; drawAsh(); };
