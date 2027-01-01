@@ -195,7 +195,7 @@ main a,.sheet a{color:var(--acc-d)}
 .large #v-ground{grid-template-rows:none;grid-auto-rows:max-content;align-content:start}.large .g-map{min-height:0}.large .g-map .stage{height:26rem;flex:none}.xl .ruler h2{flex-wrap:wrap}.xl .cw{gap:.8rem}.xl .ds{gap:.6rem .3rem}.xl .ds button{width:2.4rem;height:2.4rem}
 .large .sg.acc button{font-size:1.45rem}
 .xl .day{flex-wrap:wrap}.xl .sg.acc{grid-auto-flow:row}.xl .sg.acc button{font-size:1.7rem}
-@media (max-width:899px){.xl .erp{flex-direction:column;text-align:center}.xl .area{flex-wrap:wrap}.xl .page{font-size:1.8rem}.xl .step b{font-size:1.8rem}.xl .step .ic{font-size:4rem}.xl .les{flex-direction:column;text-align:center;justify-content:center}.xl .btn{font-size:1.7rem;gap:.5rem}.xl .dt b{font-size:1.65rem}.xl .dt{gap:.4rem}.xl .nb{min-width:3.8rem}.xl .first{font-size:1.75rem}.xl .legend{font-size:1.25rem}.xl .n b{font-size:3.2rem}.xl .sg:not(.acc) button{font-size:1.6rem}.xl .fo{grid-template-columns:1fr}.large .side{width:94vw}.xl .cr .nw{flex-wrap:wrap}.xl .ruler h2{font-size:1.75rem}.xl .conf{font-size:1.3rem;padding:.2rem .8rem}.xl .lay{font-size:1.5rem}}
+@media (max-width:899px){.xl .erp{flex-direction:column;text-align:center}.xl .area{flex-wrap:wrap}.xl .page{font-size:1.8rem}.xl .step b{font-size:1.8rem}.xl .step .ic{font-size:4rem}.xl .les{flex-direction:column;text-align:center;justify-content:center}.xl .btn{font-size:1.7rem;gap:.5rem}.xl .dt b{font-size:1.65rem}.xl .dt{gap:.4rem}.xl .nb{min-width:3.8rem}.xl .first{font-size:1.75rem}.xl .legend{font-size:1.25rem}.xl .n b{font-size:3.2rem}.xl .sg:not(.acc) button{font-size:1.6rem}.xl .fo{grid-template-columns:1fr}.large .side{width:calc(94vw / var(--z,1))}.xl .cr .nw{flex-wrap:wrap}.xl .ruler h2{font-size:1.75rem}.xl .conf{font-size:1.3rem;padding:.2rem .8rem}.xl .lay{font-size:1.5rem}}
 
 /* PC */
 @media (min-width:900px){
@@ -285,3 +285,28 @@ main a,.sheet a{color:var(--acc-d)}
 @media (max-width:899px){.xl .ev p,.xl .ev p b{font-size:1.55rem}.xl .pu-d b{font-size:2.9rem}.xl .pu-d i{font-size:1.7rem}.xl .pu-d em{font-size:2.5rem}.xl .ev h2{font-size:1.7rem}.xl .ev h2 span{font-size:1.4rem}.xl .erp{display:grid;text-align:left}.xl .day b{font-size:1.8rem}.xl .area select{font-size:1.6rem}.xl .area b{font-size:1.7rem}.xl .area{flex-wrap:nowrap}}
 @media (max-width:899px) and (max-height:720px){.pu-d{align-items:center}.pu-d b{font-size:2.3rem}.pu-d span{gap:.4rem;height:3.4rem;line-height:3.4rem}.pu-d i{font-size:1.5rem}.pu-d em{font-size:2.1rem;min-width:3.9em}
   .large .pu-d{display:block}.large .pu-d i{font-size:1.7rem}.large .pu-d em{font-size:2.4rem}html:not(.large) #v-pulse .pu-main{min-height:14rem}}
+
+/* ---- 文字「大」「特大」の見直し（2027-01-01 iPhoneでの確認から） ---- */
+.view{overflow-x:hidden}
+.leaflet-container .leaflet-tile{width:256.6px!important;height:256.6px!important}   /* 地図の継ぎ目に白い線が出ないように */
+.lay{white-space:nowrap}
+@media (max-width:899px){
+  /* くらべた日：日付を上の段、ボタンを下の段に分ける */
+  .large .dt{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}.large .dt>div{grid-column:1/-1;grid-row:1}.large .dt .nb{width:100%;min-width:0;height:4.4rem}.large .dt b{font-size:2rem}.xl .dt b{font-size:1.75rem}
+  /* きょうの桜島：余った高さは地図を大きくするのに使う */
+  .large #v-today .ash{flex:1 0 auto!important}.large #v-today .stage{flex:1 0 26rem;height:auto;min-height:26rem}
+  .large .foot{flex-wrap:nowrap;font-size:1.25rem;gap:.7rem}.large .foot span:first-child{white-space:normal;line-height:1.35;min-width:0}.large .foot span:nth-child(2){white-space:nowrap}
+  .large .area select{font-size:1.7rem}.large .area b{font-size:1.9rem}.xl .area select{font-size:1.5rem}.xl .area b{font-size:1.6rem}
+  .xl .lay .ic{font-size:2.3rem}.xl .lay .on-ic{gap:.35rem}.xl .lay{gap:.5rem;padding:.5rem .7rem}
+  .large .legend{font-size:1.3rem}.large .leaflet-control-attribution{font-size:1rem!important}
+  .large .nw,.xl .nw{height:auto;flex-wrap:wrap}
+}
+@media (max-width:899px){html:not(.large) .dt{gap:.5rem}html:not(.large) .dt b{font-size:1.72rem}html:not(.large) .dt .nb{min-width:4.3rem}.xl .n b{font-size:2.75rem}.xl .n b i{font-size:1.9rem}}
+.leaflet-container .leaflet-tile{mix-blend-mode:normal!important}
+.nb,.slot button,.pager .btn{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif}   /* 三角の記号が小さくならない書体にする */
+@media (max-width:899px){
+  .xl .slot{font-size:1.35rem;left:.6rem}.xl .slot button{padding:.7rem .55rem}.xl .stage .mini{right:.6rem}.xl .stage .mini button{font-size:1.35rem;padding:.35rem .7rem}
+  .xl .fo{grid-template-columns:1fr 1fr}.xl .fo button{font-size:1.35rem;padding:.2rem .6rem;gap:.5rem}
+  .xl #v-today .sg.acc{grid-auto-flow:column}.xl #v-today .sg.acc button{font-size:1.5rem}
+  .xl .pills{flex-wrap:nowrap;gap:.5rem}.xl .pill{font-size:1.4rem;padding:.3rem .9rem;white-space:nowrap}
+}

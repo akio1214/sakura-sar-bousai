@@ -62,7 +62,7 @@ function button() { $('puPlay').innerHTML = raf ? `${icon('stop')}止める` : `
 export function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; button(); } }
 function tick(ts) {
   if (!raf) return;
-  if (last) pos += Math.min(100, ts - last) * Number(slider.max) / 45000;   // 全体を約45秒で
+  if (last) pos += Math.min(100, ts - last) * Number(slider.max) / (1000 * ({ l: 90, xl: 130 }[window.Settings.get().size] || 70));   // 全体を約70秒で。文字が「大」は90秒、「特大」は130秒
   last = ts;
   if (pos >= Number(slider.max)) { slider.value = slider.max; draw(now()); return stop(); }
   if (ts - lastDraw > 33) { slider.value = Math.round(pos); draw(now()); lastDraw = ts; }

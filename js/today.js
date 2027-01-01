@@ -12,6 +12,8 @@ const AREAS = [
   ['鹿児島市（市街地）', 31.5966, 130.5571], ['鹿児島市（谷山）', 31.5205, 130.5175], ['桜島の西側（赤水・小池）', 31.586, 130.602], ['桜島の北側（白浜・二俣）', 31.6255, 130.6555],
   ['桜島の東側（黒神）', 31.588, 130.706], ['桜島の南側（有村）', 31.556, 130.672], ['垂水市', 31.4928, 130.7011], ['鹿屋市', 31.3783, 130.8522], ['霧島市', 31.7411, 130.7631], ['姶良市', 31.7283, 130.6278], ['日置市', 31.6336, 130.4024], ['曽於市', 31.6535, 131.0192], ['志布志市', 31.4958, 131.0454]
 ];
+// 画面に出す短い名前（端末に保存する名前は上のまま変えない）
+const SHORT = { '鹿児島市（市街地）': '鹿児島市街地', '鹿児島市（谷山）': '鹿児島市谷山', '桜島の西側（赤水・小池）': '桜島の西側', '桜島の北側（白浜・二俣）': '桜島の北側', '桜島の東側（黒神）': '桜島の東側', '桜島の南側（有村）': '桜島の南側' };
 const store = { get: () => { try { return localStorage.getItem('sakurajima-bousai-area'); } catch { return null; } }, set: (v) => { try { localStorage.setItem('sakurajima-bousai-area', v); } catch { /* 保存できなくても動く */ } } };
 
 let erup = null, ashNext = null, ashErr = false, slot = 0, mode = 'past', dim = 'map', areaI = 0;
@@ -174,7 +176,7 @@ export function init() {
   document.querySelector('.area-l').innerHTML = `${icon('area')}`;
   $('ashAr').innerHTML = `${icon('ar')}AR`;
   const d = jst(); $('tdDate').textContent = `${d.m}/${d.d}（${d.w}）`;
-  $('areaSel').innerHTML = AREAS.map((a, i) => `<option value="${i}">${a[0]}</option>`).join('');
+  $('areaSel').innerHTML = AREAS.map((a, i) => `<option value="${i}">${SHORT[a[0]] || a[0]}</option>`).join('');
   areaI = Math.max(0, AREAS.findIndex(a => a[0] === store.get())); $('areaSel').value = areaI;
   $('areaSel').onchange = (e) => { areaI = Number(e.target.value); store.set(AREAS[areaI][0]); drawAsh(); };
   segment($('ashMode'), mode, v => { mode = v; drawAsh(); });

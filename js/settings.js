@@ -59,7 +59,7 @@ export function init() {
   $('stColors').append(colorBlock('main'), colorBlock('sub'));
   segment($('stSize'), S.get().size, v => S.set({ size: v })); segment($('stFont'), S.get().font, v => S.set({ font: v })); segment($('stDark'), S.get().dark ? '1' : '0', v => S.set({ dark: v === '1' }));
   // 設定が1ページに収まるまで、少しずつ縮める（小さくしすぎない）
-  const fitSide = () => { if (side.hidden) return; let z = 1; side.style.zoom = 1; while (z > 0.76 && (side.scrollHeight > side.clientHeight + 1 || side.scrollWidth > side.clientWidth + 1)) side.style.zoom = z = +(z - 0.03).toFixed(2); };
+  const fitSide = () => { if (side.hidden) return; let z = 1; side.style.zoom = 1; side.style.setProperty('--z', 1); while (z > 0.76 && (side.scrollHeight > side.clientHeight + 1 || side.scrollWidth > side.clientWidth + 1)) { z = +(z - 0.03).toFixed(2); side.style.zoom = z; side.style.setProperty('--z', z); } };   // --z は、縮めても幅を保つため
   addEventListener('resize', fitSide); addEventListener('settings', e => { if (e.detail.size || e.detail.font) setTimeout(fitSide, 30); });
   const open = (v) => { side.hidden = dim.hidden = !v; fitSide(); btn.setAttribute('aria-expanded', String(v)); v ? side.querySelector('.x').focus({ preventScroll: true }) : btn.focus({ preventScroll: true }); if (v && !$('fontsAll')) { const l = document.createElement('link'); l.id = 'fontsAll'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500&family=Noto+Serif+JP:wght@500&family=BIZ+UDPGothic&display=swap'; document.head.append(l); } };
   btn.onclick = () => open(true); dim.onclick = side.querySelector('.x').onclick = () => open(false);
