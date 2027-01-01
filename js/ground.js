@@ -58,8 +58,7 @@ function images() {
   const a = A[i], add = (u, op) => { const o = L.imageOverlay(u, a.imageBounds, { opacity: op }).addTo(map); ov.push(o); };
   if (type !== 'fringe') add(a.imageUrl, 0.95);
   if (type !== 'disp') add(a.wrappedImageUrl, type === 'both' ? 0.5 : 0.95);
-  const r = a.colorRangeCm;
-  $('gLegend').innerHTML = type === 'fringe' ? '<i style="width:7rem;background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)"></i>色が1周＝約12cmの動き' : `<i style="background:#1f5fbf"></i>しずむ<i style="background:#e0531f"></i>もり上がる<span>（±${r}cmで一番濃い色）</span>`;
+  $('gLegend').innerHTML = type === 'fringe' ? '<i style="width:7rem;background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)"></i>色が1周＝約12cmの動き' : `<i style="background:#1f5fbf"></i>しずむ<i style="background:#e0531f"></i>もり上がる`;
 }
 function ruler(a) {
   const v = Math.max(num(a, 'up'), num(a, 'down')), er = num(a, 'expand'), M = 16, x = (c) => Math.min(100, c / M * 100);
@@ -77,7 +76,7 @@ function select(k) {
 }
 function help() {
   const a = A[i];
-  sheet('この結果の見方', `<h3>${slash(a.date)} → ${slash(a.dateTo)}</h3><p>${esc(a.summary)}</p><h3>どのくらい動くと大きい？</h3><ul><li><b>${num(a, 'expand')}cm以内</b>：動いていない場所でも出る、誤差の範囲です。</li><li><b>数cm</b>：地面が動いた可能性があります。空気中の水蒸気の影響のこともあります。</li><li><b>約16cm</b>：2015年8月、山の下にマグマが入り込んだとき（噴火警戒レベル4）の最大の動きです。</li></ul><p>この数字だけで危険かどうかは決められません。<a href="https://www.jma.go.jp/bosai/map.html#contents=volcano" target="_blank" rel="noopener">気象庁の噴火警戒レベル</a>で確かめてください。</p><h3>数字の意味</h3><ul><li>もり上がり・しずみ込みは、火口から半径2.5kmの中で一番大きい所の値です。衛星から見た向きの動きです。</li><li>信頼度は、島の${Math.round(a.measuredRatio * 100)}%で動きを測れたことを表します。</li></ul><p class="src">${esc(a.satellite)}、解析ソフト ISCE2。${esc(a.gsiCheck)}</p>`);
+  sheet('この結果の見方', `<h3>${slash(a.date)} → ${slash(a.dateTo)}</h3><p>${esc(a.summary)}</p><h3>どのくらい動くと大きい？</h3><ul><li><b>${num(a, 'expand')}cm以内</b>：動いていない場所でも出る、誤差の範囲です。</li><li><b>数cm</b>：地面が動いた可能性があります。空気中の水蒸気の影響のこともあります。</li><li><b>約16cm</b>：2015年8月、山の下にマグマが入り込んだとき（噴火警戒レベル4）の最大の動きです。</li></ul><p>この数字だけで危険かどうかは決められません。<a href="https://www.jma.go.jp/bosai/map.html#contents=volcano" target="_blank" rel="noopener">気象庁の噴火警戒レベル</a>で確かめてください。</p><h3>数字と色の意味</h3><ul><li>地図の色は、±${a.colorRangeCm}cmで一番濃くなります。</li><li>もり上がり・しずみ込みは、火口から半径2.5kmの中で一番大きい所の値です。衛星から見た向きの動きです。</li><li>信頼度は、島の${Math.round(a.measuredRatio * 100)}%で動きを測れたことを表します。</li></ul><p class="src">${esc(a.satellite)}、解析ソフト ISCE2。${esc(a.gsiCheck)}</p>`);
 }
 async function ar() {
   const a = A[i], m = models[a.date]; if (!m) return toast('この日の模型はありません');

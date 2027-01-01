@@ -21,7 +21,7 @@ function tidy() {
   while (v.scrollHeight > v.clientHeight + 1 && window.shrink());
 }
 let tm; const later = () => { clearTimeout(tm); tm = setTimeout(tidy, 60); };
-addEventListener('resize', later); addEventListener('settings', later); document.fonts?.ready.then(later);
+addEventListener('resize', later); addEventListener('settings', e => { if (e.detail.size || e.detail.font) later(); }); document.fonts?.ready.then(later);
 new MutationObserver(later).observe(document.querySelector('main'), { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
 
 function route() {

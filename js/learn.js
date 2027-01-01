@@ -82,5 +82,5 @@ export function init(o) {
   ({ go, openGround } = o); root = $('v-learn'); list();
   getJSON('data/learn.json').then(d => { data = d; if (want) lesson(want); }).catch(() => { root.innerHTML = '<p>教材を読み込めませんでした。</p>'; });
   let t, w = innerWidth, h = innerHeight; const re = () => { clearTimeout(t); t = setTimeout(() => { if (cur && !root.hidden) lesson(cur); }, 200); };
-  addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 20 || Math.abs(innerHeight - h) > 90) { w = innerWidth; h = innerHeight; re(); } }); addEventListener('settings', re);
+  addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 20 || Math.abs(innerHeight - h) > 90) { w = innerWidth; h = innerHeight; re(); } }); addEventListener('settings', e => { if (e.detail.size || e.detail.font) re(); });
 }

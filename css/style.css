@@ -4,6 +4,8 @@
   --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 .dark{--bg:#141417;--card:#26262b;--tx:#f1f1f3;--mut:#b9bbc3;--line:#3b3b43;--seg:#36363d;--red:#ff7a5e;color-scheme:dark}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+*{touch-action:manipulation}   /* 連打したときに画面が拡大されないように（2本指での拡大はできる） */
+button{-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--tx);font-family:var(--font);font-size:1.8rem;line-height:1.45;-webkit-text-size-adjust:100%}
@@ -257,3 +259,29 @@ main a,.sheet a{color:var(--acc-d)}
   .ev p{min-height:4.6rem;font-size:1.7rem}input[type=range]{height:4rem}.ctl{margin-top:.5rem}.mt svg{max-height:17rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ---- 文字を減らした画面（2027-01-01 の見直し） ---- */
+.day{align-items:center;padding-top:.7rem;padding-bottom:.7rem}.day b{white-space:nowrap}
+.erp{display:grid;grid-template-columns:1fr auto;gap:0 1rem;align-items:center}.erp h2{grid-area:1/1}.erp-range{grid-area:2/1;font-size:1.8rem;color:var(--tx)}.erp .big{grid-area:1/2/3/3}.pills{grid-area:3/1/4/3;display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.5rem}
+.pill{margin:0}.pill.lv{background:var(--seg);color:var(--tx)}
+.area{order:0;gap:.5rem;padding:.35rem 1rem}.area select{flex:1 1 0;text-overflow:ellipsis}.area b{white-space:nowrap;font-size:2.1rem;color:var(--acc-d)}.area b.in{color:#8a4a12}.area b.hot{color:var(--red)}.dark .area b.in{color:#ffb36b}
+.stage{order:0}.mini{position:absolute;right:.8rem;top:.8rem;z-index:500;padding:.3rem;box-shadow:0 1px 6px #0004;background:var(--card)}.mini button{padding:.3rem 1.1rem;font-size:1.6rem}
+.slot{left:.8rem;transform:none}.slot button{padding:.7rem 1rem}
+.stage .ar-btn{position:absolute;right:.8rem;bottom:.8rem;z-index:500;padding:.6rem 1.6rem;box-shadow:0 1px 6px #0004}
+.foot{display:flex;align-items:center;gap:1rem;font-size:1.4rem;color:var(--mut);white-space:nowrap}.foot span:nth-child(2){margin-left:auto}.foot .q{margin:0;flex:none}
+#v-today .ash{flex:1 1 0!important;min-height:30rem}#v-today .stage{flex:1 1 0;min-height:16rem}
+.large #v-today .ash{flex:none!important}.large .foot{flex-wrap:wrap;white-space:normal}
+/* 鼓動：文字が変わっても、下のグラフやボタンが動かないように高さを決めておく */
+.pu-d b{height:1.25em;line-height:1.25;white-space:nowrap}.pu-d span{display:flex;align-items:baseline;gap:.8rem;height:4.2rem;line-height:4.2rem;white-space:nowrap;overflow:hidden}.pu-d i{font-style:normal;font-size:2.1rem}.pu-d em{font-size:3rem;min-width:4.4em;text-align:center}
+.ev h2{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap}.ev h2 span{font-weight:400;color:var(--mut);font-size:1.7rem;font-variant-numeric:tabular-nums}
+.ev p,.ev p b{min-height:0;height:1.5em;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:2rem;display:block}
+.nw b{white-space:nowrap}.nw{height:2.6rem}
+@media (min-width:900px){
+  .erp{flex:1;grid-template-rows:auto auto 1fr auto;align-items:start}.erp h2{font-size:2.5rem}.erp-range{font-size:2.1rem}.erp .big{grid-area:3/1/4/3;align-self:center;justify-self:center;font-size:16rem}.erp .big small{font-size:5rem}.pills{grid-area:4/1/5/3}.pill{font-size:2rem;padding:.6rem 1.6rem}
+  .area{flex:none;max-width:none}.ash>.sg{max-width:none}#v-today .ash{min-height:0}.foot{font-size:1.6rem}.pu-d b{font-size:3.6rem}.ev p,.ev p b{font-size:2.2rem}
+}
+.area b{border-left:2px solid var(--line);padding-left:1rem;margin-left:.3rem}
+@media (max-width:899px){html:not(.large) #v-pulse .pu-main{flex:1 1 0;min-height:22rem;display:flex;flex-direction:column}html:not(.large) #v-pulse .mt{flex:1;min-height:0;border-radius:1rem;overflow:hidden;background:#eaf3f8}html:not(.large) #v-pulse .mt svg{height:100%;max-height:none}html:not(.large) #v-pulse .pu-ctl{flex:none!important}}
+@media (max-width:899px){.xl .ev p,.xl .ev p b{font-size:1.55rem}.xl .pu-d b{font-size:2.9rem}.xl .pu-d i{font-size:1.7rem}.xl .pu-d em{font-size:2.5rem}.xl .ev h2{font-size:1.7rem}.xl .ev h2 span{font-size:1.4rem}.xl .erp{display:grid;text-align:left}.xl .day b{font-size:1.8rem}.xl .area select{font-size:1.6rem}.xl .area b{font-size:1.7rem}.xl .area{flex-wrap:nowrap}}
+@media (max-width:899px) and (max-height:720px){.pu-d{align-items:center}.pu-d b{font-size:2.3rem}.pu-d span{gap:.4rem;height:3.4rem;line-height:3.4rem}.pu-d i{font-size:1.5rem}.pu-d em{font-size:2.1rem;min-width:3.9em}
+  .large .pu-d{display:block}.large .pu-d i{font-size:1.7rem}.large .pu-d em{font-size:2.4rem}html:not(.large) #v-pulse .pu-main{min-height:14rem}}

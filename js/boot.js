@@ -37,8 +37,9 @@
       var l = document.createElement('link'); l.id = 'font-' + S.font; l.rel = 'stylesheet';
       l.href = 'https://fonts.googleapis.com/css2?family=' + q + '&display=swap'; document.head.appendChild(l);
     }
-    fit();
+    if (S.size + S.font !== last) { last = S.size + S.font; fit(); }   // 色だけの変更では大きさを変えない（画面が揺れるため）
   }
+  var last = '';
   // 画面の大きさに合わせて、全体の大きさ（1rem）を決める。スマホは幅、PCは幅と高さで決める
   // k は、文字の幅の違いなどで少しはみ出したときの縮め具合（app.js の tidy が決める）
   var k = 1;
@@ -54,7 +55,7 @@
   window.shrink = function () { if (k <= 0.9) return false; k -= 0.015; fit('keep'); return true; };
   window.Settings = {
     get: function () { return Object.assign({}, S); }, defaults: D, contrast: contrast,
-    set: function (o) { Object.assign(S, o); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 保存できなくても画面には反映 */ } apply(); window.dispatchEvent(new CustomEvent('settings', { detail: S })); }
+    set: function (o) { Object.assign(S, o); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 保存できなくても画面には反映 */ } apply(); window.dispatchEvent(new CustomEvent('settings', { detail: o })); }
   };
   apply();
 })();
