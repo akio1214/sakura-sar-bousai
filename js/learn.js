@@ -26,7 +26,7 @@ function terms(text, used) {
   return html;
 }
 const src = (o) => `${esc(o.credit || '')}${o.sourceUrl ? `（<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">出典</a>）` : ''}`;
-const photo = (p, cap) => `<figure><img src="${esc(p.src)}" alt="${esc(p.alt || '')}">${cap ? esc(cap) + '<br>' : ''}<small>${src(p)}</small></figure>`;
+const photo = (p, cap) => `<figure><img src="${esc(p.src)}" style="--w:${p.w || 640}px;--r:${(p.w || 4) / (p.h || 3)}" alt="${esc(p.alt || '')}">${cap ? esc(cap) + '<br>' : ''}<small>${src(p)}</small></figure>`;
 
 // 1つの教材を「かたまり」に分ける。keep=true は、必ず新しいページから始める
 function blocks(l) {
@@ -45,24 +45,26 @@ function blocks(l) {
   return b;
 }
 
-const ready = new Map();   // 読み込み済みの写真
-const preload = (l) => Promise.all([...(l.photos || []), ...(l.cards || []).map(c => c.photo).filter(Boolean)].map(p => { if (!ready.has(p.src)) { const i = new Image(); i.src = p.src; ready.set(p.src, i.decode().catch(() => {})); } return ready.get(p.src); }));
-
-async function lesson(id) {
+function lesson(id) {
   const l = data.lessons.find(x => x.id === id), o = ORDER.find(x => x[0] === id);
   if (!l || !o) return list();
   if (cur !== id) page = 0; cur = id;
-  await preload(l); if (cur !== id || root.hidden) return;
   root.innerHTML = `<div class="lesson"><div class="lesson-h"><button class="back">← 一覧</button><h2>${esc(o[2])}</h2>${icon(o[1])}</div><div class="card page" tabindex="0"></div><div class="pager"><button class="btn sub" data-p="-1">◀ まえ</button><span></span><button class="btn" data-p="1">つぎ ▶</button></div></div>`;
   root.querySelector('.back').onclick = () => go('learn');
   const box = root.querySelector('.page'), pages = [[]];
-  await Promise.all([...document.fonts].filter(f => f.status === 'loading').map(f => f.loaded.catch(() => {})));
-  // 実際に並べて高さを測り、あふれる手前でページを分ける
+  // 見えない写しに並べて高さを測り、あふれる手前でページを分ける。写真の縦横は教材データに
+  // 書いてあるので、読み込みを待たずに測れる（途中の様子は画面に出ない）
+  const m = box.cloneNode(false); m.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;width:${box.offsetWidth}px;height:${box.offsetHeight}px;flex:none`; m.setAttribute('aria-hidden', 'true');
+  box.parentElement.append(m);
+  const put = (a) => { m.innerHTML = a.join('').replaceAll('<img src=', '<img data-src='); };
   for (const [html, fresh] of blocks(l)) {
-    if (fresh && pages.at(-1).length) { pages.push([]); }
-    pages.at(-1).push(html); box.innerHTML = pages.at(-1).join(''); await Promise.all([...box.querySelectorAll('img')].map(i => i.decode().catch(() => {}))); if (cur !== id) return;
-    if (box.scrollHeight > box.clientHeight + 2 && pages.at(-1).length > 1) { pages.at(-1).pop(); pages.push([html]); }
+    if (fresh && pages.at(-1).length) pages.push([]);
+    pages.at(-1).push(html); put(pages.at(-1));
+    if (m.scrollHeight > m.clientHeight + 2 && pages.at(-1).length > 1) { pages.at(-1).pop(); pages.push([html]); }
   }
+  m.remove();
+  // 次のページの写真を、先に読み込んでおく
+  (l.photos || []).concat((l.cards || []).map(c => c.photo).filter(Boolean)).forEach(p => { new Image().src = p.src; });
   const n = ORDER.findIndex(x => x[0] === id), nx = ORDER[n + 1];
   const draw = () => {
     page = Math.max(0, Math.min(page, pages.length - 1));
@@ -81,6 +83,7 @@ export function show(id) { want = id || ''; if (data) want ? lesson(want) : list
 export function init(o) {
   ({ go, openGround } = o); root = $('v-learn'); list();
   getJSON('data/learn.json').then(d => { data = d; if (want) lesson(want); }).catch(() => { root.innerHTML = '<p>教材を読み込めませんでした。</p>'; });
+  document.fonts?.addEventListener('loadingdone', () => { if (cur && !root.hidden) lesson(cur); });   // 書体が届いたら、ページの分け方を測り直す
   let t, w = innerWidth, h = innerHeight; const re = () => { clearTimeout(t); t = setTimeout(() => { if (cur && !root.hidden) lesson(cur); }, 200); };
   addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 20 || Math.abs(innerHeight - h) > 90) { w = innerWidth; h = innerHeight; re(); } }); addEventListener('settings', e => { if (e.detail.size || e.detail.font) re(); });
 }
