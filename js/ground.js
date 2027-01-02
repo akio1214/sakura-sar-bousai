@@ -8,7 +8,7 @@ const PINS = {
   launch2: [['内之浦宇宙空間観測所（肝付町）', 31.251, 131.082, '1970年に日本初の人工衛星「おおすみ」を打ち上げた発射場です。'], ['種子島宇宙センター（南種子町）', 30.4022, 130.975, 'だいち2号（2014年）、だいち4号（2024年）を打ち上げた発射場です。']]
 };
 const HOME = [[31.522, 130.572], [31.648, 130.728]];
-let A = [], models = {}, i = 0, type = 'disp', map = null, ov = [], calPage = 0, months = [], paintType, want = null;
+let A = [], models = {}, i = 0, type = 'disp', map = null, ov = [], calPage = 0, months = [], paintType, want = null, before = 'disp';
 const on = new Set(), layers = {};
 const slash = (s) => s.replace(/-0?/g, '/'), mdd = (s) => slash(s).split('/').slice(1).join('/');
 const num = (a, ic) => { const s = a.stats.find(x => x.icon === ic)?.value || ''; const m = s.match(/([+−-]?)([\d.]+)\s*cm/); return m ? Number(m[2]) : 0; };
@@ -20,7 +20,7 @@ async function layer(k) {
     layers[k] = L.geoJSON(g, { style: { color: '#d0281c', weight: 4, dashArray: '9 6' }, onEachFeature: (f, l) => l.bindPopup(`<b>${esc(f.properties.name)}</b><br>おおよその位置です（地震本部の評価・J-SHIS）`) });
   } else if (k === 'ashsat') {
     const a = await getJSON('data/ash.json');
-    layers[k] = L.imageOverlay(a.imageUrl, a.imageBounds, { opacity: 0.9 });
+    layers[k] = L.imageOverlay(a.viewUrl, a.imageBounds, { pane: 'ash', className: 'crisp' });
   } else {
     layers[k] = L.layerGroup(PINS[k].map(([n, la, lo, t]) => L.marker([la, lo], { title: n, icon: L.divIcon({ className: 'pin bg', html: icon(k), iconSize: [36, 36], iconAnchor: [18, 18] }) }).bindPopup(`<b>${n}</b>${t ? '<br>' + t : ''}`)));
   }
@@ -30,6 +30,8 @@ const VIEW = { fault: [[31.2, 130.2], [31.75, 130.85]], launch2: [[30.35, 130.4]
 async function toggle(k, v, move = true) {
   try { const l = await layer(k); v ? (on.add(k), l.addTo(map)) : (on.delete(k), l.remove()); } catch { return toast('読み込めませんでした'); }
   if (move) map.fitBounds(v && VIEW[k] ? VIEW[k] : HOME);
+  // 灰のあとは、地面の動きの色と重なると見えないので、付けたときは色を外す
+  if (k === 'ashsat') { if (v && type !== 'none') { before = type; type = 'none'; } else if (!v && type === 'none') type = before; paintType(type); images(); }
   layBtn();
 }
 function layBtn() {
@@ -56,9 +58,11 @@ function bindCal(el, title, close) {
 function images() {
   ov.forEach(o => o.remove()); ov = [];
   const a = A[i], add = (u, op) => { const o = L.imageOverlay(u, a.imageBounds, { opacity: op }).addTo(map); ov.push(o); };
-  if (type !== 'fringe') add(a.imageUrl, 0.95);
-  if (type !== 'disp') add(a.wrappedImageUrl, type === 'both' ? 0.5 : 0.95);
-  $('gLegend').innerHTML = type === 'fringe' ? '<i style="width:7rem;background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)"></i>色が1周＝約12cmの動き' : `<i style="background:#1f5fbf"></i>しずむ<i style="background:#e0531f"></i>もり上がる`;
+  if (type === 'disp') add(a.imageUrl, 0.95);
+  if (type === 'fringe') add(a.wrappedImageUrl, 0.95);
+  const ash = on.has('ashsat') ? '<span>2025年11月の灰の可能性</span><i style="background:#7a5c96"></i>中<i style="background:#3a185c"></i>高' : '';
+  $('gLegend').hidden = type === 'none' && !ash;
+  $('gLegend').innerHTML = (type === 'none' ? '' : type === 'fringe' ? '<i style="width:7rem;background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)"></i>色が1周＝約12cmの動き' : `<i style="background:#1f5fbf"></i>しずむ<i style="background:#e0531f"></i>もり上がる`) + ash;
 }
 function ruler(a) {
   const v = Math.max(num(a, 'up'), num(a, 'down')), er = num(a, 'expand'), M = 16, x = (c) => Math.min(100, c / M * 100);
@@ -76,7 +80,7 @@ function select(k) {
 }
 function help() {
   const a = A[i];
-  sheet('この結果の見方', `<h3>${slash(a.date)} → ${slash(a.dateTo)}</h3><p>${esc(a.summary)}</p><h3>どのくらい動くと大きい？</h3><ul><li><b>${num(a, 'expand')}cm以内</b>：動いていない場所でも出る、誤差の範囲です。</li><li><b>数cm</b>：地面が動いた可能性があります。空気中の水蒸気の影響のこともあります。</li><li><b>約16cm</b>：2015年8月、山の下にマグマが入り込んだとき（噴火警戒レベル4）の最大の動きです。</li></ul><p>この数字だけで危険かどうかは決められません。<a href="https://www.jma.go.jp/bosai/map.html#contents=volcano" target="_blank" rel="noopener">気象庁の噴火警戒レベル</a>で確かめてください。</p><h3>数字と色の意味</h3><ul><li>地図の色は、±${a.colorRangeCm}cmで一番濃くなります。</li><li>もり上がり・しずみ込みは、火口から半径2.5kmの中で一番大きい所の値です。衛星から見た向きの動きです。</li><li>信頼度は、島の${Math.round(a.measuredRatio * 100)}%で動きを測れたことを表します。</li></ul><p class="src">${esc(a.satellite)}、解析ソフト ISCE2。${esc(a.gsiCheck)}</p>`);
+  sheet('この結果の見方', `<h3>${slash(a.date)} → ${slash(a.dateTo)}</h3><p>${esc(a.summary)}</p><h3>どのくらい動くと大きい？</h3><ul><li><b>${num(a, 'expand')}cm以内</b>：動いていない場所でも出る、誤差の範囲です。</li><li><b>数cm</b>：地面が動いた可能性があります。空気中の湿気の影響のこともあります。</li><li><b>約16cm</b>：2015年8月、山の下にマグマが入り込んだとき（噴火警戒レベル4）の最大の動きです。</li></ul><p>この数字だけで危険かどうかは決められません。<a href="https://www.jma.go.jp/bosai/map.html#contents=volcano" target="_blank" rel="noopener">気象庁の噴火警戒レベル</a>で確かめてください。</p><h3>数字と色の意味</h3><ul><li>地図の色は、±${a.colorRangeCm}cmで一番濃くなります。</li><li>もり上がり・しずみ込みは、火口から半径2.5kmの中で一番大きい所の値です。地面が衛星に近づいた・遠ざかった量です。</li><li>信頼度は、島の${Math.round(a.measuredRatio * 100)}%の場所で動きを測れた、という意味です。</li></ul><p class="src">${esc(a.satellite)}、解析ソフト ISCE2。${esc(a.gsiCheck)}</p>`);
 }
 async function ar() {
   const a = A[i], m = models[a.date]; if (!m) return toast('この日の模型はありません');
@@ -104,7 +108,7 @@ export function open(s) {
 export function show() {
   if (!A.length) return;
   if (!map) {
-    map = makeMap('gMap', { scrollWheelZoom: false }); map.fitBounds(HOME);
+    map = makeMap('gMap', { scrollWheelZoom: false }); map.createPane('ash').style.zIndex = 450; map.fitBounds(HOME);
     select(A.findIndex(a => a.date === '2015-08-10')); setTimeout(() => { map.invalidateSize(); map.fitBounds(HOME); }, 60);
   } else map.invalidateSize();
   if (want) open(want);

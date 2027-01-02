@@ -33,14 +33,18 @@ function drawCross(k) {
   parts.line.setAttribute('points', t); parts.line.setAttribute('stroke', c);
   parts.mag.setAttribute('rx', 26 + 16 * Math.abs(q)); parts.mag.setAttribute('ry', 9 + 6 * Math.abs(q)); parts.mag.setAttribute('fill', c);
 }
+// グラフは実際の画面の大きさで描く（下のつまみと、左右の端をぴったりそろえるため）
 function buildChart() {
-  const W = 400, H = 150, l = 42, B = 26, X = (t) => l + (t - t0) / (t1 - t0) * (W - l - 8), hi = Math.max(...pts.map(p => p.v)) + 1, lo = -2, Y = (v) => 8 + (hi - v) / (hi - lo) * (H - B - 8);
-  let s = [0, 10, 20].map(v => `<line x1="${l}" x2="${W - 8}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".18"/><text x="${l - 7}" y="${Y(v) + 6}" text-anchor="end" font-size="17" fill="currentColor">${v}</text>`).join('');
-  for (let y = 2000; y <= new Date(t1).getFullYear(); y += 10) s += `<text x="${X(Date.UTC(y, 0, 1))}" y="${H - 4}" text-anchor="middle" font-size="17" fill="currentColor">${y}</text>`;
-  s += evs.map(e => `<line x1="${X(e.t)}" x2="${X(e.t)}" y1="8" y2="${H - B}" stroke="${e.q ? '#2b6cd9' : '#e0361e'}" stroke-dasharray="3,3" opacity=".55"/>`).join('');
+  const box = $('puChart'), W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), fs = 1.55 * rem, l = 3.4 * rem, R = 1.9 * rem, B = fs * 1.5, T = 0.6 * rem;
+  box.parentElement.style.setProperty('--cl', l + 'px'); box.parentElement.style.setProperty('--cr', R + 'px');
+  const X = (t) => l + (t - t0) / (t1 - t0) * (W - l - R), hi = Math.max(...pts.map(p => p.v)) + 1, lo = -2, Y = (v) => T + (hi - v) / (hi - lo) * (H - B - T);
+  let s = [0, 10, 20].map(v => `<line x1="${l}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".18"/><text x="${l - 0.7 * rem}" y="${Y(v) + fs * 0.35}" text-anchor="end" font-size="${fs}" fill="currentColor">${v}</text>`).join('');
+  for (let y = 2000; y <= new Date(t1).getFullYear(); y += 10) s += `<text x="${X(Date.UTC(y, 0, 1))}" y="${H - fs * 0.25}" text-anchor="middle" font-size="${fs}" fill="currentColor">${y}</text>`;
+  s += evs.map(e => `<line x1="${X(e.t)}" x2="${X(e.t)}" y1="${T}" y2="${H - B}" stroke="${e.q ? '#2b6cd9' : '#e0361e'}" stroke-dasharray="3,3" opacity=".55"/>`).join('');
   let d = '', pen = false; pts.forEach((p, i) => { const gap = i && p.t - pts[i - 1].t > (D.maxGapDays || 60) * DAY; if (i % 3 && !gap) return; d += `${pen && !gap ? 'L' : 'M'}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`; pen = true; });
-  $('puChart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="1997年からのふくらみの移り変わり">${s}<path d="${d}" fill="none" stroke="currentColor" stroke-width="2.6"/><line id="puCur" y1="4" y2="${H - B}" stroke="#e0361e" stroke-width="3.5"/></svg>`;
-  cur = { X, el: $('puCur') };
+  box.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="1997年からのふくらみの移り変わり">${s}<path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4"/><line id="puCur" y1="0" y2="${H - B}" stroke="#e0361e" stroke-width="3"/><circle id="puDot" r="${0.75 * rem}" fill="#e0361e" stroke="#fff" stroke-width="2"/></svg>`;
+  cur = { X, Y, el: $('puCur'), dot: $('puDot'), toDay: (px) => Math.round(Math.max(0, Math.min(1, (px - l) / (W - l - R))) * Number(slider.max)) };
 }
 // 1行に収まる短い言い方（くわしい説明は「?」の一覧に出す）
 const short = (e) => e.q ? (e.label.includes('熊本地震') ? '熊本地震 M7.0' : e.label.replace(/^地震：/, '地震 ').replace(/（.*?）/g, '').trim()) : ({ '2015-08-15': '山が急にふくらむ（警戒レベル4）' }[e.date] || e.label.replace('噴火警戒レベル', '警戒レベル').replace(/（噴煙.*?）/, '（噴煙4,400m）'));
@@ -51,7 +55,9 @@ function draw(t) {
   const st = k > 0.25 ? 'ふくらむ' : k < -0.25 ? 'ちぢむ' : '変化なし';
   set($('puRate'), `<i>30日で</i><em class="${r < 0 ? 'down' : ''}">${v == null || r == null ? '−' : `${r > 0 ? '+' : r < 0 ? '−' : ''}${Math.abs(r).toFixed(1)}cm`}</em><i>${v == null || r == null ? 'データなし' : st}</i>`);
   drawCross(k);
+  if (!cur) return;
   const x = cur.X(t).toFixed(1); cur.el.setAttribute('x1', x); cur.el.setAttribute('x2', x);
+  cur.dot.setAttribute('cx', x); cur.dot.setAttribute('cy', v == null ? -99 : cur.Y(v));
   slider.style.setProperty('--p', (slider.value / slider.max * 100).toFixed(2) + '%');
   let b = null; for (const e of evs) { const g = Math.abs(e.t - t); if (g <= 20 * DAY && (!b || g < b.g)) b = { e, g }; }
   set($('puEvent'), b ? `<b style="color:${b.e.q ? 'var(--acc-d)' : 'var(--red)'}">${esc(short(b.e))}</b>` : '大きな出来事なし');
@@ -82,6 +88,10 @@ export function init() {
     const rs = pts.map(p => rateAt(p.t)).filter(v => v != null).map(Math.abs).sort((a, b) => a - b); rmax = Math.max(0.2, rs[Math.floor(rs.length * 0.98)]);
     slider.max = Math.round((t1 - t0) / DAY); $('puY0').textContent = new Date(t0).getFullYear() + '年'; $('puY1').textContent = new Date(t1).getFullYear() + '年';
     buildCross(); buildChart(); slider.value = Math.round((Date.UTC(2015, 7, 18) - t0) / DAY); draw(now());
+    // グラフの上を指でなぞっても、時間を動かせる
+    const box = $('puChart'), drag = (e) => { stop(); slider.value = cur.toDay(e.clientX - box.getBoundingClientRect().left); pos = Number(slider.value); draw(now()); };
+    box.onpointerdown = (e) => { box.setPointerCapture(e.pointerId); drag(e); box.onpointermove = drag; }; box.onpointerup = box.onpointercancel = () => { box.onpointermove = null; };
+    new ResizeObserver(() => { if (box.clientWidth) { buildChart(); draw(now()); } }).observe(box);
     slider.oninput = () => { pos = Number(slider.value); draw(now()); }; $('puPlay').onclick = play; $('puNext').onclick = next;
     $('puHelp').onclick = () => sheet('桜島の鼓動について', `<p>${esc(d.note)}</p><p>山の動きは、見えるように数千倍に強調したイメージです。白い点線がふだんの稜線です。</p><p>2015年8月15〜16日の急な伸びは大きな地震ではなく、南岳の真下にマグマが板のように入り込んだためです（気象庁・火山噴火予知連絡会）。</p><p>グラフの赤い点線は火山の出来事、青い点線は大きな地震（桜島から150km以内のM6以上、30km以内のM5以上）です。</p><h3>出来事の一覧</h3><ul>${[...evs].sort((a, b) => a.t - b.t).map(e => `<li>${e.date.replace(/-0?/g, '/')} ${esc(e.label)}</li>`).join('')}</ul><p class="src">出典：${esc(d.source)}<br>地形：${esc(x.source)}<br>地震：${esc(eq.source)}<br>出来事：${esc(ev.source)}</p>`);
   }).catch(() => { $('puEvent').textContent = 'データを読み込めませんでした。'; });

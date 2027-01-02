@@ -8,7 +8,7 @@
       "minutes": 3,
       "status": "published",
       "oneLine": "宇宙から地球を観測したデータのことで、「光で撮る」光学衛星と「電波で撮る」レーダー衛星の2種類があります。",
-      "figure": "<svg viewBox=\"0 0 340 170\" role=\"img\" aria-label=\"光学衛星とレーダー衛星の違い\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\">\n<circle cx=\"30\" cy=\"30\" r=\"12\" stroke=\"#e0a020\" fill=\"#f6d36b\"/><rect x=\"120\" y=\"14\" width=\"34\" height=\"16\" rx=\"3\"/><line x1=\"40\" y1=\"40\" x2=\"85\" y2=\"130\" stroke=\"#e0a020\"/><line x1=\"85\" y1=\"130\" x2=\"134\" y2=\"32\" stroke=\"#e0a020\" stroke-dasharray=\"4 3\"/>\n<rect x=\"250\" y=\"14\" width=\"34\" height=\"16\" rx=\"3\"/><path d=\"M262 32 L240 130\" stroke=\"#3a7bd5\"/><path d=\"M246 130 L270 32\" stroke=\"#3a7bd5\" stroke-dasharray=\"4 3\"/>\n<ellipse cx=\"255\" cy=\"80\" rx=\"34\" ry=\"14\" fill=\"#dfe6ee\" stroke=\"#9aa\"/><line x1=\"10\" y1=\"132\" x2=\"330\" y2=\"132\"/></g>\n<g font-size=\"11\" fill=\"currentColor\"><text x=\"30\" y=\"152\">光学：太陽の光を撮る</text><text x=\"30\" y=\"166\">（雲・夜は苦手）</text><text x=\"196\" y=\"152\">レーダー：電波を出す</text><text x=\"196\" y=\"166\">（雲・夜でも撮れる）</text><text x=\"236\" y=\"84\">雲</text></g></svg>",
+      "figure": "<svg viewBox=\"0 0 340 172\" role=\"img\" aria-label=\"光学衛星とレーダー衛星の違い\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><circle cx=\"22\" cy=\"26\" r=\"12\" stroke=\"#e0a020\" fill=\"#f6d36b\"/><rect x=\"92\" y=\"6\" width=\"66\" height=\"22\" rx=\"4\"/><path d=\"M31 36L76 130\" stroke=\"#e0a020\" stroke-width=\"2\"/><path d=\"M76 130L122 30\" stroke=\"#e0a020\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><rect x=\"216\" y=\"6\" width=\"90\" height=\"22\" rx=\"4\"/><path d=\"M257 30L238 130\" stroke=\"#3a7bd5\" stroke-width=\"2\"/><path d=\"M245 130L266 30\" stroke=\"#3a7bd5\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><ellipse cx=\"252\" cy=\"80\" rx=\"36\" ry=\"14\" fill=\"#dfe6ee\" stroke=\"#9aa\"/><path d=\"M10 132L330 132\"/></g><g font-size=\"12\" fill=\"currentColor\" text-anchor=\"middle\"><text x=\"125\" y=\"21.500\" font-weight=\"700\">光学衛星</text><text x=\"261\" y=\"21.500\" font-weight=\"700\">レーダー衛星</text><text x=\"85\" y=\"150\">太陽の光を撮る</text><text x=\"85\" y=\"166\">雲と夜は苦手</text><text x=\"252\" y=\"150\">自分で電波を出す</text><text x=\"252\" y=\"166\">雲でも夜でも撮れる</text><text x=\"252\" y=\"84.500\" fill=\"#333\">雲</text></g></svg>",
       "body": [
         "光学衛星は、太陽の光が地面ではね返ったものを、カメラのように撮ります。人の目で見た景色に近く分かりやすい一方、雲があると地面が見えず、夜は撮れません。",
         "レーダー衛星は、衛星が自分で電波を出し、はね返ってきた電波を受け取って画像にします。電波は雲を通り抜けるので、曇りでも夜でも撮れます。そのかわり画像は白黒で、読み取るには少し慣れが必要です。",
@@ -65,13 +65,13 @@
       "minutes": 5,
       "status": "published",
       "oneLine": "同じ場所を2回撮ったレーダーの「波のずれ」から、地面がどれだけ動いたかを測る方法です。",
-      "figure": "<svg viewBox=\"0 0 340 170\" role=\"img\" aria-label=\"2回の撮影の波のずれから地面の動きを測るしくみ\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\">\n<rect x=\"40\" y=\"12\" width=\"34\" height=\"14\" rx=\"3\"/><rect x=\"250\" y=\"12\" width=\"34\" height=\"14\" rx=\"3\"/>\n<path d=\"M57 28 L120 120\" stroke=\"#3a7bd5\"/><path d=\"M267 28 L210 112\" stroke=\"#c0392b\"/>\n<path d=\"M10 124 L110 124 Q165 104 220 124 L330 124\"/><path d=\"M110 124 Q165 124 220 124\" stroke-dasharray=\"3 3\" opacity=\"0.5\"/></g>\n<g font-size=\"11\" fill=\"currentColor\"><text x=\"30\" y=\"44\">1回目</text><text x=\"276\" y=\"44\">2回目</text><text x=\"276\" y=\"58\">（数週間後）</text><text x=\"140\" y=\"100\">盛り上がると</text><text x=\"128\" y=\"146\">衛星までの距離が変わり、</text><text x=\"112\" y=\"162\">電波の波の位置（位相）がずれる</text></g></svg>",
+      "figure": "<svg viewBox=\"0 0 340 186\" role=\"img\" aria-label=\"2回とも同じ場所をねらい、地面が盛り上がると衛星までの距離が短くなるしくみ\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><path d=\"M10 142L120 142M230 142L330 142\"/><path d=\"M120 142L230 142\" stroke-dasharray=\"3 3\" opacity=\".5\"/><path d=\"M120 142Q175 82 230 142\"/><rect x=\"18\" y=\"8\" width=\"44\" height=\"18\" rx=\"3\"/><path d=\"M187 138L187 118M183 123L187 117L191 123\"/></g><path d=\"M42 27L175 142\" stroke=\"#3a7bd5\" stroke-width=\"2.6\"/><path d=\"M52 27L173 112\" stroke=\"#d2402f\" stroke-width=\"2.6\"/><circle cx=\"175\" cy=\"142\" r=\"4\" fill=\"#3a7bd5\"/><circle cx=\"173\" cy=\"112\" r=\"4\" fill=\"#d2402f\"/><g font-size=\"12\" fill=\"currentColor\"><text x=\"27\" y=\"21\">衛星</text><text x=\"68\" y=\"21\">2回とも、ほぼ同じ所を通る</text><text x=\"22\" y=\"104\" fill=\"#3a7bd5\" font-weight=\"700\">1回目 長い</text><text x=\"128\" y=\"68\" fill=\"#d2402f\" font-weight=\"700\">2回目 短い</text><text x=\"216\" y=\"112\">地面が盛り上がる</text><text x=\"170\" y=\"163\" text-anchor=\"middle\">同じ場所をねらうので、盛り上がった分だけ</text><text x=\"170\" y=\"180\" text-anchor=\"middle\">衛星までの距離が短くなる</text></g></svg>",
       "body": [
         "レーダーの電波は、山と谷がくり返す「波」です。同じ場所を同じ軌道から日をあけて2回撮ると、地面が動いていなければ波の位置（位相）はそろい、動いていればずれます。このずれを地図にしたものが「干渉縞（かんしょうじま）」です。",
         "干渉縞の色が1周（虹色がひとめぐり）すると、衛星から見て地面が近づいた、または遠ざかった量は、電波の波長の半分です。だいち2号（Lバンド）では、1周が約11.9cmにあたります。縞がたくさん並んでいるほど、大きく動いています。",
-        "縞を数えて「何cm動いたか」の地図に直したものが「変動量」です。「地面の動き」の画面で、「しま模様」と「動いた量」を切り替えて見られます。",
+        "しまを数えて、「2回の撮影の間に、合わせて何cm動いたか」の地図に直したものが「動いた量」です。1日の動きではありません。「地面の動き」の画面で、「しま模様」と「動いた量」を切り替えて見られます。",
         "測れるのは、衛星の方向に近づいたか、遠ざかったかだけです。真上や真横の動きを、そのまま測っているわけではありません。",
-        "Sakura-SARでは、国土地理院が公開している干渉縞（正解データ）と自分の結果を並べ、正解のある8組すべてで同じ形になることを確かめてから、変動量を載せています。"
+        "Sakura-SARでは、国土地理院が公開している干渉縞（正解データ）と自分の結果を並べ、正解のある8組すべてで同じ形になることを確かめてから、動いた量を載せています。"
       ],
       "sakurajima": {
         "text": "2015年8月の山体膨張の干渉縞を見る",
@@ -99,7 +99,7 @@
       "body": [
         "コヒーレンスは、2回の撮影で、同じ場所の電波のはね返り方がどれだけ似ているかを表します。1に近いほどよく似ていて、0に近いほど別物になっています。",
         "岩や建物のように変わらない場所は高くなります。海や、葉が揺れたり育ったりする森、雪や灰が積もった場所は低くなります。",
-        "このダッシュボードの「信頼度」は、島の陸地のうち、地面の動きを測れた画素の割合です（高：70%以上、中：40〜70%、低：40%未満）。信頼度が低い組の数字は、参考程度に見てください。",
+        "このダッシュボードの「信頼度」は、2回の写真がよく似ていて、地面の動きを測れた場所が、島の陸地の何%あるかを表します（高：70%以上、中：40〜70%、低：40%未満）。信頼度が低い組の数字は、参考程度に見てください。",
         "逆に、「急にコヒーレンスが下がった場所」は、地表の様子が変わった印になります。この性質を使ったのが、「地図に重ねる」の中の「灰のあと」です。2025年11月16日の爆発のあと、灰が流れた北〜北東の斜面で、まとまって下がっていました。"
       ],
       "sakurajima": {
@@ -177,7 +177,9 @@
           "spec": "1A：2014年、1C：2024年12月、1D：2025年11月4日に打ち上げ",
           "note": "データは無料。Sakura-SARが最初に試した衛星。植物の多い所では干渉が崩れやすい。",
           "photo": {
-            "src": "data/images/learn/sentinel1.jpg", "w": 640, "h": 480,
+            "src": "data/images/learn/sentinel1.jpg",
+            "w": 640,
+            "h": 480,
             "alt": "Sentinel-1の想像図",
             "credit": "©ESA（教育目的での利用）",
             "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1/introducing-the-sentinel-1-mission"
@@ -190,7 +192,9 @@
           "spec": "分解能 3m、観測幅 50km／2014年5月24日、H-IIAロケット24号機で種子島から打ち上げ",
           "note": "今のダッシュボードの主なデータ。鹿児島（種子島）から打ち上がった衛星。",
           "photo": {
-            "src": "data/images/learn/alos2.jpg", "w": 480, "h": 320,
+            "src": "data/images/learn/alos2.jpg",
+            "w": 480,
+            "h": 320,
             "alt": "だいち2号の想像図",
             "credit": "提供：JAXA",
             "sourceUrl": "https://www.jaxa.jp/projects/sat/alos2/index_j.html"
@@ -203,7 +207,9 @@
           "spec": "分解能 3m、観測幅 200km／2024年7月1日、H3ロケット3号機で種子島から打ち上げ",
           "note": "だいち2号の後継。将来の主なデータの候補。",
           "photo": {
-            "src": "data/images/learn/alos4.jpg", "w": 480, "h": 320,
+            "src": "data/images/learn/alos4.jpg",
+            "w": 480,
+            "h": 320,
             "alt": "だいち4号の想像図",
             "credit": "提供：JAXA",
             "sourceUrl": "https://www.jaxa.jp/projects/sat/alos4/index_j.html"
@@ -223,7 +229,9 @@
           "spec": "分解能 約1m、観測幅 約10km／2018年1月18日、イプシロンロケット3号機で内之浦から打ち上げ",
           "note": "鹿児島から打ち上がった衛星。Tellusで買えるデータは画像の明るさだけで、InSARには使えなかった。",
           "photo": {
-            "src": "data/images/learn/epsilon3.jpg", "w": 640, "h": 294,
+            "src": "data/images/learn/epsilon3.jpg",
+            "w": 640,
+            "h": 294,
             "alt": "発射台に立つイプシロンロケット",
             "credit": "提供：JAXA",
             "sourceUrl": "https://fanfun.jaxa.jp/countdown/epsilon3/ep3_anatomy.html"
@@ -236,7 +244,9 @@
           "spec": "分解能 30m（熱赤外は100m）／2013年打ち上げ",
           "note": "データは無料。地表の温度も分かる。降灰の検証の候補。",
           "photo": {
-            "src": "data/images/learn/landsat8.jpg", "w": 640, "h": 480,
+            "src": "data/images/learn/landsat8.jpg",
+            "w": 640,
+            "h": 480,
             "alt": "Landsat 8の想像図（動画から切り出し）",
             "credit": "NASA（パブリックドメイン）",
             "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/missions/landsat/2023/09/landsat8_flyby-1.mp4"
@@ -249,7 +259,9 @@
           "spec": "分解能 30m（熱赤外は100m）／2021年9月27日打ち上げ",
           "note": "データは無料。地表の温度も分かる。降灰の検証の候補。",
           "photo": {
-            "src": "data/images/learn/landsat9.jpg", "w": 640, "h": 480,
+            "src": "data/images/learn/landsat9.jpg",
+            "w": 640,
+            "h": 480,
             "alt": "Landsat 9の想像図",
             "credit": "NASA（パブリックドメイン）",
             "sourceUrl": "https://science.nasa.gov/image-detail/amf-c3b2ddb5-cf2d-41b3-9510-6c131032c625/"
@@ -353,8 +365,8 @@
       "body": [
         "噴火の予知・予報ではありません。噴火警戒レベルや避難の情報は、必ず気象庁や鹿児島市の発表を確認してください。",
         "衛星が撮った2つの日の「差」を見ているので、その間に起きた変化の順番や、いつ起きたかまでは分かりません。",
-        "測れるのは、衛星から見た向き（視線方向）の動きだけです。",
-        "動いていないはずの場所でも、組によって約1〜3cmの見かけの動きが出ます（各組の「誤差の目安」）。これより小さい変化は誤差の範囲です。空気中の水蒸気でも、見かけの変化が出ることがあります。",
+        "測れるのは、地面が「衛星に近づいたか、遠ざかったか」だけです。上下や横に何cm動いたかを、別々に知ることはできません。",
+        "動いていないはずの場所でも、組によって約1〜3cmの見かけの動きが出ます（各組の「誤差の目安」）。これより小さい変化は誤差の範囲です。目に見えない空気中の湿気（水蒸気）が多いと、電波が少し遅れて届き、動いたように見えることもあります。雲の粒はレーダーが通り抜けますが、湿気の影響は晴れの日でも受けます。",
         "「地図に重ねる」の中の「灰のあと」は、灰が積もった可能性がある場所を示すもので、灰の量や厚さは表しません。"
       ],
       "sakurajima": null,
@@ -383,28 +395,36 @@
       ],
       "photos": [
         {
-          "src": "data/images/learn/uchinoura.jpg", "w": 640, "h": 420,
+          "src": "data/images/learn/uchinoura.jpg",
+          "w": 640,
+          "h": 420,
           "alt": "内之浦宇宙空間観測所の全景",
           "caption": "内之浦宇宙空間観測所（肝付町）",
           "credit": "提供：JAXA",
           "sourceUrl": "https://fanfun.jaxa.jp/visit/uchinoura/"
         },
         {
-          "src": "data/images/learn/tanegashima.jpg", "w": 640, "h": 420,
+          "src": "data/images/learn/tanegashima.jpg",
+          "w": 640,
+          "h": 420,
           "alt": "種子島宇宙センターの大型ロケット発射場",
           "caption": "種子島宇宙センター 大型ロケット発射場（南種子町）",
           "credit": "提供：JAXA",
           "sourceUrl": "https://fanfun.jaxa.jp/visit/tanegashima/"
         },
         {
-          "src": "data/images/learn/epsilon3.jpg", "w": 640, "h": 294,
+          "src": "data/images/learn/epsilon3.jpg",
+          "w": 640,
+          "h": 294,
           "alt": "イプシロンロケット3号機の打ち上げ",
           "caption": "発射台に立つイプシロンロケット（内之浦）",
           "credit": "提供：JAXA",
           "sourceUrl": "https://fanfun.jaxa.jp/countdown/epsilon3/ep3_anatomy.html"
         },
         {
-          "src": "data/images/learn/alos2.jpg", "w": 480, "h": 320,
+          "src": "data/images/learn/alos2.jpg",
+          "w": 480,
+          "h": 320,
           "alt": "だいち2号の外観",
           "caption": "だいち2号（ALOS-2）の想像図",
           "credit": "提供：JAXA",
@@ -497,7 +517,7 @@
     },
     {
       "term": "視線方向",
-      "text": "衛星から地面を見た向き。InSARはこの向きの動きだけを測る。"
+      "text": "衛星から地面を見た向き。この向きに近づいたか、遠ざかったかだけを測れる。"
     },
     {
       "term": "NDVI",
